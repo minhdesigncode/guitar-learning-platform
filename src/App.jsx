@@ -40,26 +40,6 @@ function SubTabs({ page, view }) {
   )
 }
 
-function Waves() {
-  const colors = ['#b9d440', '#bc9bf3', '#b9d440', '#bc9bf3', '#ffffff']
-  return (
-    <svg className="waves" viewBox="0 0 520 200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-      {colors.map((c, i) => (
-        <path
-          key={i}
-          d={`M0 ${30 + i * 36} C 60 ${0 + i * 36}, 100 ${70 + i * 36}, 160 ${30 + i * 36} S 260 ${0 + i * 36}, 320 ${30 + i * 36} S 420 ${70 + i * 36}, 520 ${30 + i * 36}`}
-          fill="none"
-          stroke={c}
-          strokeWidth={i === 4 ? 3 : 10}
-          strokeLinecap="round"
-          opacity={i === 4 ? 0.5 : 1}
-          style={{ '--i': i }}
-        />
-      ))}
-    </svg>
-  )
-}
-
 // #view, or #explore/<public song id> to open one published song (shareable link).
 const currentRoute = () => {
   const [v, param = null] = window.location.hash.slice(1).split('/')
@@ -94,10 +74,10 @@ export default function App() {
   }, [])
 
   const stats = [
-    [t('stat.recordings'), journal.length, 'p1'],
-    [t('stat.originals'), journal.filter((j) => j.kind !== 'c').length, 'p2'],
-    [t('stat.covers'), journal.filter((j) => j.kind === 'c').length, 'p3'],
-    [t('stat.songs'), songs.length, 'p4'],
+    [t('stat.recordings'), journal.length, ''],
+    [t('stat.originals'), journal.filter((j) => j.kind !== 'c').length, 'key'],
+    [t('stat.covers'), journal.filter((j) => j.kind === 'c').length, ''],
+    [t('stat.songs'), songs.length, ''],
   ]
 
   const newSongFromProgression = (song) => {
@@ -134,7 +114,6 @@ export default function App() {
     <div className="app">
       <TopNav page={page} account={<Account sync={user ? sync : null} />} />
       <div className="hero">
-        <Waves key={page} />
         <h1>{t('page.' + page)}</h1>
         <p>{t('sub.' + view)}</p>
       </div>

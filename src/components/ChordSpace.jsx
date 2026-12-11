@@ -415,7 +415,7 @@ export default function ChordSpace({ songs, setSongs, draft, clearDraft, openId,
       <div className="card">
         <div className="row" style={{ justifyContent: 'space-between' }}>
           <h2>{t('cs.yourSongs')}</h2>
-          <button className="ghost" onClick={() => setEditing({ title: '', key: 'C', capo: 0, body: t('song.template') })}>
+          <button onClick={() => setEditing({ title: '', key: 'C', capo: 0, body: t('song.template') })}>
             {t('home.newSong')}
           </button>
         </div>

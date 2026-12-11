@@ -5,15 +5,15 @@
 :root{--ease-out:cubic-bezier(.16,1,.3,1)}
 
 /* browser surfaces carry the palette too */
-::selection{background:var(--lilac);color:var(--deep)}
-html{scrollbar-color:color-mix(in srgb,var(--violet) 45%,transparent) transparent;caret-color:var(--violet2);accent-color:var(--violet)}
-a{color:var(--violet2);text-underline-offset:3px;text-decoration-thickness:1.5px}
-a:focus-visible{outline:3px solid var(--lime);outline-offset:2px;border-radius:6px}
+::selection{background:var(--yellow-soft);color:var(--ink)}
+html{scrollbar-color:var(--line-strong) transparent;caret-color:var(--ink);accent-color:var(--ink)}
+a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1.5px}
+a:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
 
 /* icons in buttons */
 .ico{width:16px;height:16px;fill:currentColor;flex:none}
 button:has(>.ico){display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.rec-start .ico{fill:#e5484d}
+.rec-start .ico{fill:var(--red)}
 .rec-live .ico{animation:rec-blink 1.2s ease-in-out infinite}
 @keyframes rec-blink{50%{opacity:.35}}
 
@@ -39,9 +39,6 @@ nav.pills a.on{view-transition-name:nav-pill}
 @keyframes pluck{
   0%{transform:translateY(0)}12%{transform:translateY(-7px)}26%{transform:translateY(5px)}
   42%{transform:translateY(-3px)}60%{transform:translateY(1.5px)}100%{transform:translateY(0)}}
-@media(max-width:640px){
-  .hero{padding-bottom:64px}
-  .hero svg.waves{top:auto;bottom:-4px;height:58px;width:100%;right:0;opacity:.9}}
 
 /* tab change: pill slides, content crossfades and settles */
 ::view-transition-group(nav-pill){animation-duration:.38s;animation-timing-function:var(--ease-out)}
@@ -57,11 +54,11 @@ main{view-transition-name:page}
 @keyframes vt-in{from{opacity:0;transform:translateY(8px)}}
 
 /* beat grid: real buttons, marked by letter as well as colour */
-.steps button{all:unset;box-sizing:border-box;height:32px;border-radius:10px;background:var(--soft);cursor:pointer;display:grid;place-items:center;
-  font:700 11px var(--font);color:var(--deep);transition:background-color .15s,transform .08s var(--ease-out)}
-.steps button.k{background:var(--violet);color:#fff}.steps button.s{background:var(--lilac)}.steps button.h{background:var(--lime)}
+.steps button{all:unset;box-sizing:border-box;height:32px;border-radius:10px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;display:grid;place-items:center;
+  font:700 11px var(--font);color:var(--ink);transition:background-color .15s,transform .08s var(--ease-out)}
+.steps button.k{background:var(--ink);color:var(--on-ink)}.steps button.s{background:var(--yellow);color:var(--on-yellow)}.steps button.h{background:var(--yellow-soft)}
 .steps button:hover:not(.k,.s,.h){background:var(--line)}
-.steps button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.steps button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .steps button.now{outline:3px solid var(--ink);outline-offset:1px;transform:scale(1.08)}
 .steps button.now:not(.k,.s,.h){background:var(--line)}
 
